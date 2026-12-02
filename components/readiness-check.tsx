@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { ArrowRight, Check, RotateCcw } from "lucide-react"
+import { RotateCcw } from "lucide-react"
 import { BookCallLink } from "@/components/site-elements"
 
 const questionGroups = [
@@ -48,7 +48,6 @@ function getBand(score: number) {
 }
 
 export function ReadinessCheck() {
-  const [started, setStarted] = useState(false)
   const [answers, setAnswers] = useState<Answers>({})
   const [emailStatus, setEmailStatus] = useState("")
   const [emailFormOpen, setEmailFormOpen] = useState(false)
@@ -57,6 +56,15 @@ export function ReadinessCheck() {
   const score = questions.reduce((total, question) => total + (answers[question.id] === "yes" ? 1 : 0), 0)
   const band = getBand(score)
   const fixes = questions.filter((question) => answers[question.id] !== "yes").slice(0, 3).map(({ fix }) => fix)
+  const encouragement = answeredCount === 0
+    ? "No trick questions. Just useful ones."
+    : complete
+      ? "You made it through all 12. Gold star energy."
+      : answeredCount < 4
+        ? "Nice start. Your future self is already impressed."
+        : answeredCount < 8
+          ? "You’re on a roll. Keep the good answers coming."
+          : "Final stretch. You’ve got this."
 
   function handleAnswer(questionId: string, answer: Answer) {
     setAnswers((current) => ({ ...current, [questionId]: answer }))
@@ -76,20 +84,17 @@ export function ReadinessCheck() {
 
   function resetQuiz() {
     setAnswers({})
-    setStarted(false)
     setEmailStatus("")
     setEmailFormOpen(false)
   }
 
   return <div className="readiness-check">
-    {!started ? <section className="quiz-intro" aria-labelledby="quiz-start-heading"><div><p className="eyebrow">12 questions · about 5 minutes</p><h2 id="quiz-start-heading">A quick, private starting point.</h2><p>Your answers stay in this browser session. You can see your score without sharing your name or email. Do not enter patient information.</p></div><button className="button button--primary" type="button" data-analytics="readiness-start" onClick={() => setStarted(true)}>Start the check <ArrowRight aria-hidden="true" /></button></section> : <>
-      <div className="quiz-progress" aria-live="polite"><span>{answeredCount} of 12 answered</span><div className="quiz-progress__track" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={12} aria-valuenow={answeredCount}><span style={{ width: `${(answeredCount / 12) * 100}%` }} /></div></div>
+      <div className="quiz-progress" aria-live="polite"><div className="quiz-progress__copy"><span>{answeredCount} of 12 answered</span><em>{encouragement}</em></div><div className="quiz-progress__track" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={12} aria-valuenow={answeredCount}><span style={{ width: `${(answeredCount / 12) * 100}%` }} /></div></div>
       <form className="quiz-form" data-analytics="readiness-quiz">
         {questionGroups.map((group, groupIndex) => <fieldset className="quiz-group" key={group.title}><legend><span>0{groupIndex + 1}</span>{group.title}</legend><div className="quiz-group__questions">{group.questions.map(({ id, question }, questionIndex) => <div className="quiz-question" key={id}><h3><span>{String(groupIndex * 4 + questionIndex + 1).padStart(2, "0")}</span>{question}</h3><div className="quiz-options" role="group" aria-label={`Answer: ${question}`}>{(["yes", "no", "unsure"] as Answer[]).map((answer) => <label className={`quiz-option${answers[id] === answer ? " is-selected" : ""}`} key={answer}><input type="radio" name={id} value={answer} checked={answers[id] === answer} onChange={() => handleAnswer(id, answer)} data-analytics={answeredCount === 0 ? "readiness-start" : "readiness-answer"} /><span>{answer === "yes" ? "Yes" : answer === "no" ? "No" : "Not sure"}</span></label>)}</div></div>)}</div></fieldset>)}
       </form>
       {complete && <section className="quiz-result" aria-live="polite" data-analytics="readiness-finish"><div className="quiz-result__top"><div><p className="eyebrow">Your result</p><h2>{score} <span>/ 12</span></h2></div><span className={`quiz-band quiz-band--${band.tone}`}>{band.label}</span></div><p className="quiz-result__description">{band.description}</p><h3>Your three next steps</h3><ol>{(fixes.length ? fixes : ["Keep your safeguards documented and review changes to systems and staff.", "Recheck your backup recovery process and retain the test result.", "Review staff AI rules when tools or work practices change."]).map((fix, index) => <li key={fix}><span>0{index + 1}</span>{fix}</li>)}</ol><p className="quiz-disclaimer">This self-check is educational. It is not a HIPAA compliance determination, legal advice, or an insurance decision.</p><div className="quiz-result__actions"><BookCallLink /><button type="button" className="button button--secondary" data-analytics="readiness-email-open" onClick={() => setEmailFormOpen((open) => !open)}>{emailFormOpen ? "Close email option" : "Email me my checklist"}</button><button type="button" className="quiz-reset" onClick={resetQuiz}><RotateCcw aria-hidden="true" />Start over</button></div>
         {emailFormOpen && <form className="lead-form quiz-email-form" onSubmit={handleEmailSubmit} data-analytics="readiness-email-submit"><div className="form-grid"><label className="form-field"><span>Your name *</span><input name="name" autoComplete="name" required /></label><label className="form-field"><span>Email *</span><input name="email" type="email" autoComplete="email" required /></label><label className="form-field"><span>Practice name *</span><input name="practice" autoComplete="organization" required /></label></div><label className="consent-field"><input type="checkbox" name="consent" required /><span>I agree to open an email draft with my checklist and contact details.</span></label><p className="form-note">Please don’t include patient information. This opens your email app; the website does not send or store these details.</p><button className="button button--primary" type="submit">Prepare checklist email</button>{emailStatus && <p className="form-status" role="status">{emailStatus}</p>}</form>}
       </section>}
-    </>}
   </div>
 }
