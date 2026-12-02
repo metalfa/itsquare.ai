@@ -47,6 +47,7 @@ export default function HomePage() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero__content">
+          <p className="hero__positioning"><span aria-hidden="true" />Technology success partner for SMBs</p>
           <p className="eyebrow">IT, security and safe AI for Chicago medical and dental practices</p>
           <h1 className="display-title">Your practice already uses AI. Make sure it&apos;s safe, insurable and HIPAA-ready.</h1>
           <p className="lead">ITSquare.ai sets up the security insurers ask about, puts guardrails around the AI tools your team uses, and documents the work for HIPAA. Modern tools. One accountable person.</p>
