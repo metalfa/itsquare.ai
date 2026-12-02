@@ -107,7 +107,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-title { max-width: 740px; margin: 14px 0 0; color: var(--navy); font-size: clamp(32px, 4.4vw, 52px); font-weight: 700; letter-spacing: -.055em; line-height: 1.08; }
 .lead { max-width: 700px; margin: 23px 0 0; color: var(--muted-foreground); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.72; }
 .body-copy { color: var(--muted-foreground); line-height: 1.75; }
-.hero { position: relative; overflow: hidden; padding-block: clamp(70px, 9vw, 116px) clamp(80px, 10vw, 130px); }
+.hero { position: relative; overflow: hidden; padding-block: clamp(56px, 7vw, 88px) clamp(68px, 8vw, 104px); }
 .hero::after { position: absolute; z-index: 0; top: -190px; right: -100px; width: 540px; height: 540px; border-radius: 50%; background: radial-gradient(circle, rgba(8,126,139,.11), transparent 68%); content: ""; pointer-events: none; }
 .hero__content { position: relative; z-index: 1; }
 .hero__positioning { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; color: #286b6e; font-size: 11px; font-weight: 750; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
@@ -245,7 +245,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .risk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(390px, .95fr); align-items: center; gap: 48px; }
 }
 @media (min-width: 768px) and (max-width: 1099px) {
-  .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 34px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .8fr); align-items: center; gap: 32px; }
+  .display-title { font-size: clamp(48px, 5.8vw, 66px); }
+  .lead { font-size: 17px; line-height: 1.6; }
+  .hero__actions { display: grid; grid-template-columns: 1fr; }
+  .hero__actions .button { justify-content: space-between; }
+  .sample-dashboard { padding: 22px; }
+  .sample-dashboard__stat { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .sample-dashboard__stat strong { text-align: left; }
 }
 @media (max-width: 1020px) {
   .desktop-nav { gap: 13px; font-size: 13px; }
