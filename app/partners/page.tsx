@@ -18,7 +18,7 @@ const steps = [
 
 export default function PartnersPage() {
   const breadcrumbItems = [{ label: "Home", href: "/" }, { label: "For Brokers & Advisors", href: "/partners" }]
-  return <main className="page-shell">
+  return <main id="main-content" className="page-shell">
     <BreadcrumbJsonLd items={breadcrumbItems} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfessionalService", name: "IT Square", url: "https://itsquare.ai/partners", areaServed: "Chicago, IL" }} />
     <section className="hero"><div className="container grid-2 items-center gap-12"><div><p className="eyebrow">A practical IT partner for your clients</p><h1 className="display-title">Have a client who can’t pass the cyber application?</h1><p className="lead">IT Square helps independent medical and dental practices close IT gaps and document the work. We stay on the IT side. We never sell or place insurance.</p><div className="hero__actions"><a className="button button--primary" href="#refer-a-practice">Refer a practice <ArrowRight aria-hidden="true" /></a></div></div><aside className="price-card"><p className="eyebrow">Your client relationship stays yours</p><h2 className="mt-4 text-2xl font-semibold text-foreground">Clear handoffs. Clear boundaries.</h2><ul className="checklist mt-6"><li><Check aria-hidden="true" />The practice chooses whether to work with us.</li><li><Check aria-hidden="true" />We handle IT controls and documentation, not insurance.</li><li><Check aria-hidden="true" />With the practice’s permission, we keep you informed on IT progress.</li><li><Check aria-hidden="true" />The practice decides what to share with its insurer.</li></ul></aside></div></section>

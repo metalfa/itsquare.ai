@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 }
 
 export default function PrivacyPage() {
-  return <main className="page-shell">
+  return <main id="main-content" className="page-shell">
     <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Privacy Policy", href: "/privacy" }]} />
     <section className="section"><article className="container--narrow">
       <p className="eyebrow">Plain-English notice</p>

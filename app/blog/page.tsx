@@ -5,18 +5,18 @@ import { BreadcrumbJsonLd } from "@/components/site-elements"
 import { blogPosts } from "@/lib/blog-posts"
 
 export const metadata: Metadata = {
-  title: "Insights for Medical & Dental Practices",
-  description: "Plain-English IT and cybersecurity guides for Chicago medical and dental offices, from IT Square.",
+  title: "Practical IT & Cybersecurity Insights for Small Businesses",
+  description: "Plain-English IT and cybersecurity guides for Chicago small businesses: security, backups, office moves and everyday technology decisions, from ITSquare.",
   alternates: { canonical: "/blog" },
 }
 
-const categories = ["Security", "Microsoft 365", "Backups & Recovery", "Office IT", "Healthcare & HIPAA"]
+const categories = ["Security", "Backups & Recovery", "Office IT"]
 const posts = [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 export default function BlogPage() {
-  return <main className="page-shell">
+  return <main id="main-content" className="page-shell">
     <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Insights", href: "/blog" }]} />
-    <section className="hero"><div className="container"><p className="eyebrow">IT Square · Insights</p><h1 className="display-title">Useful IT thinking for healthcare practices.</h1><p className="lead">Plain-English guides for the security, systems, and decisions that keep independent practices moving.</p><div className="mt-8 flex flex-wrap gap-2" aria-label="Insight categories">{categories.map((category) => <a key={category} href={`#${category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`} className="card-label">{category}</a>)}</div></div></section>
+    <section className="hero"><div className="container"><p className="eyebrow">ITSquare · Insights</p><h1 className="display-title">Useful IT thinking for busy teams.</h1><p className="lead">Plain-English guides for the security, systems and decisions that keep small businesses moving.</p><div className="mt-8 flex flex-wrap gap-2" aria-label="Insight categories">{categories.map((category) => <a key={category} href={`#${category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`} className="card-label">{category}</a>)}</div></div></section>
     <section className="section section--soft"><div className="container flex flex-col gap-14">{categories.map((category) => {
       const categoryPosts = posts.filter((post) => post.category === category)
       const sectionId = category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")

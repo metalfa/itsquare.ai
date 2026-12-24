@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default function ReadinessCheckPage() {
-  return <main className="page-shell">
+  return <main id="main-content" className="page-shell">
     <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Readiness Check", href: "/readiness-check" }]} />
     <section className="hero"><div className="container"><p className="eyebrow">Free · No login · No email required</p><h1 className="display-title">How ready is your practice today?</h1><p className="lead">Answer 12 questions about insurance and security, HIPAA, and AI use. See your score and three practical fixes right away.</p><p className="body-copy mt-4">This self-check is a starting point, not a compliance determination. Please do not enter patient information.</p></div></section>
     <section className="section section--soft"><div className="container container--narrow"><ReadinessCheck /></div></section>

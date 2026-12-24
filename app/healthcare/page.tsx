@@ -4,17 +4,17 @@ import { BreadcrumbJsonLd, BookCallLink, FAQList, JsonLd, ReadinessCheckLink } f
 import { controls, healthcareFaqs } from "@/lib/site-content"
 
 export const metadata: Metadata = {
-  title: "Healthcare IT and Security for Independent Practices",
-  description: "Five practical safeguards for medical and dental practices: multi-factor sign-in, monitored security software, tested backups, incident planning, and HIPAA risk analysis.",
+  title: "Healthcare & Dental IT Support in Chicago",
+  description: "IT, security and safe AI for independent medical and dental practices in Chicago: multifactor sign-in, monitored security, tested backups, HIPAA risk analysis and clear documentation.",
   alternates: { canonical: "/healthcare" },
-  openGraph: { title: "Healthcare IT and Security | ITSquare.ai", description: "IT and security support for independent practices, with clear documentation and one accountable person.", images: ["/og-image.png"] },
+  openGraph: { title: "Healthcare & Dental IT Support | ITSquare Chicago", description: "IT, security and safe AI for independent medical and dental practices, with clear documentation and one accountable person.", images: ["/og-image.png"] },
 }
 
 const planIncludes = ["Multi-factor sign-in", "24/7 monitored security software", "Tested backups", "Incident response plan", "Safe-AI setup and staff rules", "Help desk and updates", "Yearly HIPAA risk analysis refresh"]
 
 export default function HealthcarePage() {
   const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: healthcareFaqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
-  return <main className="page-shell">
+  return <main id="main-content" className="page-shell">
     <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Healthcare", href: "/healthcare" }]} />
     <JsonLd data={faqSchema} />
     <section className="hero"><div className="container hero-grid"><div className="hero__content"><p className="eyebrow">For independent medical and dental practices</p><h1 className="display-title">Know what is in place before your insurer asks.</h1><p className="lead">We help practices put common security safeguards in place, document the work, and understand their HIPAA responsibilities. No promise of insurance approval. One person accountable for the IT work.</p><div className="hero__actions"><BookCallLink /><ReadinessCheckLink /></div><p className="source-line">A written HIPAA risk analysis is required under the current HIPAA Security Rule. <span>Source: 45 CFR 164.308(a)(1)(ii)(A).</span></p></div><aside className="hero-panel"><div className="hero-panel__heading"><strong>Protected Practice</strong><span>Per-user monthly plan</span></div>{planIncludes.map((item, index) => <div className="hero-panel__item" key={item}><small>0{index + 1}</small><strong>{item}</strong></div>)}<p className="hero-panel__note">Pricing after your assessment. Scope is agreed in writing with the practice.</p></aside></div></section>

@@ -15,7 +15,7 @@ const protectedUses = ["Transcribing a patient visit or creating a clinical note
 const setupItems = ["List the AI tools your team uses", "Approve tools and confirm a Business Associate Agreement (BAA) where needed", "Write plain rules for what staff may enter", "Train the team with everyday examples", "Block or restrict risky apps where the practice chooses", "Monitor use and review changes with a person accountable"]
 
 export default function SafeAIPage() {
-  return <main className="page-shell">
+  return <main id="main-content" className="page-shell">
     <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Safe AI", href: "/safe-ai" }]} />
     <section className="hero"><div className="container"><p className="eyebrow">Practical AI rules for healthcare teams</p><h1 className="display-title">Use AI in your practice without putting patient data at risk.</h1><p className="lead">AI tools can help with everyday work. Your team needs approved tools, clear boundaries, and one person accountable for how they are used.</p><div className="hero__actions"><BookCallLink /><ReadinessCheckLink /></div><p className="source-line">81% of physicians now use AI in their practice, up from 38% in 2023. <span>Source: American Medical Association, 2026 Physician Survey on Augmented Intelligence.</span></p></div></section>
 

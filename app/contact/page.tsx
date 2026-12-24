@@ -1,19 +1,127 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
-import { ContactForm } from "@/components/contact-forms"
-import { BreadcrumbJsonLd, BookCallLink, CalendlyEmbed } from "@/components/site-elements"
+import { LeadForm, type LeadIndustry } from "@/components/lead-form"
+import { BookCallLink, BreadcrumbJsonLd, CalendlyEmbed } from "@/components/site-elements"
+import { site } from "@/lib/site"
+
+const leadIndustries: LeadIndustry[] = ["sports", "healthcare", "professional-services"]
 
 export const metadata: Metadata = {
-  title: "Contact IT Square in Chicago",
-  description: "Contact IT Square about healthcare IT, cyber insurance readiness, or a HIPAA Risk Assessment for your medical or dental practice.",
+  title: "Contact ITSquare in Chicago",
+  description:
+    "Tell ITSquare what's getting in the way. Book a 15-minute call or send a message about managed IT, cybersecurity or IT for sports and athletic clubs.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact ITSquare in Chicago",
+    description: "Tell us what's happening. We'll help you understand your options and whether ITSquare is the right fit.",
+    images: ["/og-image.png"],
+  },
 }
 
-export default function ContactPage() {
-  return <main className="page-shell">
-    <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact" }]} />
-    <section className="hero"><div className="container"><p className="eyebrow">Chicago, Illinois</p><h1 className="display-title">Let’s talk about your practice.</h1><p className="lead">Share what you need help with or choose a time for a short call. We reply within one business day.</p></div></section>
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ industry?: string }> }) {
+  const { industry: industryParam } = await searchParams
+  const industry: LeadIndustry = leadIndustries.includes(industryParam as LeadIndustry)
+    ? (industryParam as LeadIndustry)
+    : "general"
+  const source = industry === "general" ? "contact-page" : `contact-page-${industry}`
+  const formIntro =
+    industry === "sports"
+      ? "Tell us about your club, its front desk and where technology gets in the way."
+      : "All fields marked * are required. Tell us a little about your business and what needs fixing."
 
-    <section className="section section--soft"><div className="container grid-2 items-start gap-12"><div><p className="eyebrow">Send a note</p><h2 className="section-title">What would you like to solve?</h2><p className="body-copy mt-4">Please do not include patient health information. The form opens your email app; it does not send or store your details on this website.</p><div className="mt-8"><ContactForm /></div><div className="mt-10 flex flex-col gap-4 text-sm text-muted-foreground"><a className="inline-flex items-center gap-3" href="mailto:bensassi.faysel@itsquare.ai"><Mail aria-hidden="true" className="size-4 text-primary" />bensassi.faysel@itsquare.ai</a><a className="inline-flex items-center gap-3" href="tel:+17738373043"><Phone aria-hidden="true" className="size-4 text-primary" />(773) 837-3043</a><span className="inline-flex items-center gap-3"><MapPin aria-hidden="true" className="size-4 text-primary" />Chicago, IL and nearby suburbs</span></div></div><div><p className="eyebrow">Prefer to choose a time?</p><h2 className="section-title">Book a 15-minute call</h2><p className="body-copy mt-4">Tell us about your practice and what you are looking for. The booking form is provided by Calendly.</p><div className="mt-5"><BookCallLink /></div><div className="mt-7"><CalendlyEmbed /></div></div></div></section>
-  </main>
+  return (
+    <main id="main-content" className="page-shell">
+      <BreadcrumbJsonLd
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Contact", href: "/contact" },
+        ]}
+      />
+
+      <section className="page-hero">
+        <div className="container page-hero__inner">
+          <div className="page-hero__copy">
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Contact</span>
+            </nav>
+            <p className="eyebrow">Contact</p>
+            <h1 className="page-hero__title">What&apos;s getting in the way of your business?</h1>
+            <p className="page-hero__lead">
+              Tell us what&apos;s happening. We&apos;ll help you understand your options and whether ITSquare is the right
+              fit.
+            </p>
+            <div className="home-hero__meta">
+              <span>Chicago-based</span>
+              <span>Onsite in Chicagoland</span>
+              <span>Remote nationwide</span>
+              <span>We reply within one business day</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container about-grid">
+          <div className="form-card">
+            <h2 className="form-card__title">Send a message</h2>
+            <p className="form-card__sub">{formIntro}</p>
+            <LeadForm
+              source={source}
+              industry={industry}
+              subject={
+                industry === "sports"
+                  ? "Club IT Review inquiry"
+                  : industry === "professional-services"
+                    ? "Professional services IT inquiry"
+                    : undefined
+              }
+            />
+          </div>
+
+          <div className="stack-16">
+            <div className="side-card side-card--ink">
+              <p className="eyebrow">Prefer to choose a time?</p>
+              <h2>Book a 15-minute call.</h2>
+              <p>
+                Pick a slot that suits you. The booking form is provided by Calendly and opens in the frame below.
+              </p>
+              <BookCallLink className="button--on-dark" source="contact-page-sidebar" industry="general" />
+            </div>
+
+            <CalendlyEmbed />
+
+            <div className="side-card">
+              <p className="glance-card__kicker">Other ways to reach us</p>
+              <ul>
+                <li>
+                  <a href={`mailto:${site.email}`}>
+                    <Mail aria-hidden="true" />
+                    {site.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={site.phoneHref}>
+                    <Phone aria-hidden="true" />
+                    {site.phoneDisplay}
+                  </a>
+                </li>
+                <li>
+                  <span className="inline-flex items-center gap-2">
+                    <MapPin aria-hidden="true" className="size-4" />
+                    {site.location} and nearby suburbs
+                  </span>
+                </li>
+              </ul>
+              <p className="form-note">
+                Please don&apos;t include passwords, patient information or confidential member information in any message.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
