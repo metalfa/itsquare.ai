@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     datePublished: publishedDate,
     dateModified: publishedDate,
     author: { "@type": "Person", name: "Faycal Ben Sassi" },
-    publisher: { "@type": "Organization", name: "IT Square", url: "https://itsquare.ai" },
+    publisher: { "@type": "Organization", name: "IT Square", url: "https://itsquare.ai", logo: "https://itsquare.ai/logo.png" },
     mainEntityOfPage: `https://itsquare.ai/blog/${post.slug}`,
   }
   const Diagram = content.Diagram

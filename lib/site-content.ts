@@ -79,6 +79,7 @@ export const businessSchema = {
   "@type": "ProfessionalService",
   name: "ITSquare.ai",
   url: "https://itsquare.ai",
+  logo: "https://itsquare.ai/logo.png",
   email: "bensassi.faysel@itsquare.ai",
   telephone: "+1-773-837-3043",
   areaServed: [

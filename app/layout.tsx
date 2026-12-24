@@ -50,7 +50,10 @@ export const metadata: Metadata = {
     description: "One accountable IT partner for Chicago businesses. Founder-led managed IT and cybersecurity.",
     images: ["/og-image.png"],
   },
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: { index: true, follow: true },
 }
 

@@ -7,6 +7,8 @@ export const organizationSchema = {
   name: site.name,
   alternateName: "ITSquare.ai",
   url: site.url,
+  logo: `${site.url}/logo.png`,
+  image: `${site.url}/og-image.png`,
   description:
     "Founder-led managed IT services and cybersecurity for small and mid-sized businesses in Chicago, including sports and athletic clubs.",
   email: site.email,
